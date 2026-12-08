@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kushkillerjsixx66/Veil/schemas/signal.schema.json",
+  "title": "Veil Signal Record",
+  "description": "Weak-signal working record. Recurrence is descriptive evidence only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "signal_id",
+    "claim",
+    "lifecycle_state",
+    "first_seen_at",
+    "last_seen_at",
+    "recurrence_count",
+    "evidence_refs"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "signal_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claim": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lifecycle_state": {
+      "type": "string",
+      "enum": ["HELD", "REJECTED", "DEFERRED", "PROPOSED"]
+    },
+    "first_seen_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_seen_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recurrence_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "uncertainty": {
+      "type": "string",
+      "default": "UNASSESSED"
+    },
+    "scope": {
+      "type": "string",
+      "default": "UNASSESSED"
+    },
+    "lineage": {
+      "type": "object"
+    },
+    "retention_policy": {
+      "type": "string"
+    }
+  }
+}

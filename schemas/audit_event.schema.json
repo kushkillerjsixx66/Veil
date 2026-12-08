@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kushkillerjsixx66/Veil/schemas/audit_event.schema.json",
+  "title": "Veil Audit Event",
+  "description": "Append-oriented audit record. Negative outcomes are first-class. Secrets must not appear.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "correlation_id",
+    "event_type",
+    "occurred_at",
+    "actor",
+    "policy_version",
+    "outcome",
+    "reason_code"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input_refs_or_digests": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "output_refs_or_digests": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "policy_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "outcome": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reason_code": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payload": {
+      "type": "object",
+      "description": "Non-secret diagnostic payload only"
+    }
+  }
+}

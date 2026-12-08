@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kushkillerjsixx66/Veil/schemas/evaluation.schema.json",
+  "title": "Veil Evaluation Result",
+  "description": "Local evaluation output. Disposition is not Vault authorization.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "evaluation_id",
+    "signal_id",
+    "evaluator_version",
+    "policy_version",
+    "findings",
+    "supporting_evidence",
+    "contradicting_evidence",
+    "uncertainty",
+    "risk",
+    "disposition"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "evaluation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signal_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluator_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "findings": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "supporting_evidence": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "contradicting_evidence": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "uncertainty": {
+      "type": "string"
+    },
+    "risk": {
+      "type": "string"
+    },
+    "disposition": {
+      "type": "string",
+      "enum": ["HOLD", "REJECT", "DEFER", "PROPOSE"]
+    }
+  }
+}

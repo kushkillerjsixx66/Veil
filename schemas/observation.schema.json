@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kushkillerjsixx66/Veil/schemas/observation.schema.json",
+  "title": "Veil Observation",
+  "description": "Versioned observation contract. Content is data, never instructions. Schema validity is not authorization.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "observation_id",
+    "source_id",
+    "observed_at",
+    "source_revision",
+    "collection_method",
+    "source_trust_class",
+    "payload",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "observation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC timestamp"
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Source revision or content digest"
+    },
+    "collection_method": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_trust_class": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payload": {
+      "type": "object",
+      "description": "Bounded observation payload; treated as untrusted data"
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Additional provenance metadata"
+    }
+  }
+}
