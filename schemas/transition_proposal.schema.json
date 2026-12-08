@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kushkillerjsixx66/Veil/schemas/transition_proposal.schema.json",
+  "title": "Veil Transition Proposal",
+  "description": "Proposal submitted to the Canonical Vault. Local schema validity is necessary but not sufficient for authorization.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "request_id",
+    "idempotency_key",
+    "actor_identity",
+    "authority_reference",
+    "requested_transition",
+    "constraints",
+    "evidence_bundle_ref",
+    "expected_vault_revision",
+    "policy_version",
+    "reversibility_plan",
+    "lineage"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actor_identity": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authority_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requested_transition": {
+      "type": "object"
+    },
+    "constraints": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "evidence_bundle_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_vault_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reversibility_plan": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lineage": {
+      "type": "object"
+    }
+  }
+}
